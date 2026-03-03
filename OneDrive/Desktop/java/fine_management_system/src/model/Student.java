@@ -5,17 +5,15 @@ import repository.PaymentRepository;
 public class Student extends User {
     private String name;
     private String course;
-    private double balance;
 
-    public Student(int id, String username, String password, String name, String course, double balance) {
-        super(id, username, password, "Student");
+    public Student(int userId, String username, String password, String name, String course) {
+        super(userId, username, password, "Student");
         this.name = name;
         this.course = course;
-        this.balance = balance;
     }
 
     public void viewProfile() {
-        System.out.println("Name: " + name + ", Course: " + course + ", Balance: " + balance);
+        System.out.println("Name: " + name + ", Course: " + course);
     }
 
     public void editProfile(String newName, String newCourse) {
@@ -24,27 +22,13 @@ public class Student extends User {
         System.out.println("Profile updated.");
     }
 
+    // ✅ Personal transactions only
     public void viewTransactions(PaymentRepository repo) {
         repo.getPaymentsByStudent(this.userId).forEach(System.out::println);
     }
 
-    public void viewBalance() {
-        System.out.println("Current Balance: " + balance);
-    }
-    
-    public void payFine(PaymentRepository repo, int paymentId, double amount) {
-        // Find payment by ID
-        for(Payment p : repo.getAllPayments()) {
-            if(p.getPaymentId() == paymentId && p.getStudentId() == this.userId) {
-                if(balance >= amount) {
-                    balance -= amount;
-                    System.out.println("Fine of " + amount + " paid successfully!");
-                } else {
-                    System.out.println("Insufficient balance to pay fine.");
-                }
-                return;
-            }
-        }
-        System.out.println("Payment record not found for this student.");
+    // ✅ Collective balance (same for all students)
+    public void viewBalance(PaymentRepository repo) {
+        System.out.println("Current Fund Balance: " + repo.getTotalFundBalance());
     }
 }

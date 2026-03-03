@@ -17,7 +17,6 @@ public abstract class User {
     public String getUsername() { return username; }
     public int getUserId() { return userId; }
 
-    // ✅ Add this getter
     public String getPassword() { 
         return password; 
     }

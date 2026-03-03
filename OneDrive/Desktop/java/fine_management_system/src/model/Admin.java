@@ -18,7 +18,7 @@ public class Admin extends User {
 
     public void updatePayment(PaymentRepository repo, int id, Payment newPayment) {
         repo.updatePayment(id, newPayment);
-        System.out.println("Payment updated.");
+        
     }
 
     public void deletePayment(PaymentRepository repo, int id) {

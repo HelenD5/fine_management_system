@@ -8,7 +8,7 @@ public class AuthService {
     private List<User> users = new ArrayList<>();
     private int nextId = 1;
 
-    
+    // Register Admin or Cashier
     public void register(String username, String password, String role) {
         User user = null;
         switch(role) {
@@ -26,9 +26,9 @@ public class AuthService {
         System.out.println(role + " registered successfully!");
     }
 
-  
-    public void registerStudent(String username, String password, String name, String course, double balance) {
-        User user = new Student(nextId++, username, password, name, course, balance);
+    // Register Student (no balance input)
+    public void registerStudent(String username, String password, String name, String course) {
+        User user = new Student(nextId++, username, password, name, course);
         users.add(user);
         System.out.println("Student registered successfully!");
     }

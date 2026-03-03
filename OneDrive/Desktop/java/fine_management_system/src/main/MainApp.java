@@ -33,11 +33,8 @@ public class MainApp {
                     String name = sc.nextLine();
                     System.out.print("Enter course: ");
                     String course = sc.nextLine();
-                    System.out.print("Enter initial balance: ");
-                    double balance = sc.nextDouble();
-                    sc.nextLine();
 
-                    auth.registerStudent(uname, pass, name, course, balance);
+                    auth.registerStudent(uname, pass, name, course);
                 } else {
                     auth.register(uname, pass, role);
                 }
@@ -100,12 +97,20 @@ public class MainApp {
                             admin.addPayment(repo, p);
                             break;
                         case 3:
-                            System.out.print("Enter Payment ID to update: ");
-                            int upid = sc.nextInt();
-                            sc.nextLine();
-                            Payment newP = new Payment(upid, 1, "Library Fine", 300.0, LocalDate.now());
-                            admin.updatePayment(repo, upid, newP);
-                            break;
+                        	System.out.print("Enter Payment ID to update: ");
+                        	int upid = sc.nextInt();
+                        	System.out.print("Enter new Student ID: ");
+                        	int newSid = sc.nextInt();
+                        	sc.nextLine();
+                        	System.out.print("Enter new Fine Type: ");
+                        	String newFine = sc.nextLine();
+                        	System.out.print("Enter new Amount: ");
+                        	double newAmt = sc.nextDouble();
+                        	sc.nextLine();
+
+                        	Payment newP = new Payment(upid, newSid, newFine, newAmt, LocalDate.now());
+                        	admin.updatePayment(repo, upid, newP);
+                        	break;
                         case 4:
                             System.out.print("Enter Payment ID to delete: ");
                             int delid = sc.nextInt();
@@ -156,12 +161,20 @@ public class MainApp {
                             cashier.addPayment(repo, p);
                             break;
                         case 2:
-                            System.out.print("Enter Payment ID to update: ");
-                            int upid = sc.nextInt();
-                            sc.nextLine();
-                            Payment newP = new Payment(upid, 1, "Lab Fine", 150.0, LocalDate.now());
-                            cashier.updatePayment(repo, upid, newP);
-                            break;
+                        	System.out.print("Enter Payment ID to update: ");
+                        	int upid = sc.nextInt();
+                        	System.out.print("Enter new Student ID: ");
+                        	int newSid = sc.nextInt();
+                        	sc.nextLine();
+                        	System.out.print("Enter new Fine Type: ");
+                        	String newFine = sc.nextLine();
+                        	System.out.print("Enter new Amount: ");
+                        	double newAmt = sc.nextDouble();
+                        	sc.nextLine();
+
+                        	Payment newP = new Payment(upid, newSid, newFine, newAmt, LocalDate.now());
+                        	cashier.updatePayment(repo, upid, newP);
+                        	break;
                         case 3:
                             System.out.print("Enter Payment ID to delete: ");
                             int delid = sc.nextInt();
@@ -201,7 +214,7 @@ public class MainApp {
                             student.viewTransactions(repo);
                             break;
                         case 4:
-                            student.viewBalance();
+                            student.viewBalance(repo);
                             break;
                         case 5:
                             exit = true;
